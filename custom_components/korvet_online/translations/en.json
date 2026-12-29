@@ -1,0 +1,25 @@
+{
+  "title": "Korvet Online",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Korvet Online",
+        "description": "Enter your gate UUIDs separated by commas. Setup only reads device status.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "devices": "Gate UUIDs"
+        }
+      },
+      "confirm": {
+        "title": "Verify Relay1 assignments",
+        "description": "Continue only if Relay1 opens the intended gates.\n\n{gates}"
+      }
+    },
+    "error": {
+      "invalid_auth": "Check credentials. MFA is unsupported.",
+      "cannot_connect": "Check connectivity, permissions, UUIDs, active and Relay1_Name.",
+      "invalid_devices": "Enter 1 to 10 distinct UUIDs."
+    }
+  }
+}

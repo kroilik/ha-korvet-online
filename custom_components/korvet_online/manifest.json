@@ -1,0 +1,14 @@
+{
+  "domain": "korvet_online",
+  "name": "Korvet Online",
+  "version": "0.2.0",
+  "config_flow": true,
+  "single_config_entry": true,
+  "iot_class": "cloud_polling",
+  "documentation": "https://github.com/kroilik/ha-korvet-online",
+  "codeowners": [
+    "@kroilik"
+  ],
+  "requirements": [],
+  "issue_tracker": "https://github.com/kroilik/ha-korvet-online/issues"
+}

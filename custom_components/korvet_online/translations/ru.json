@@ -1,0 +1,25 @@
+{
+  "title": "Korvet Online",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Корвет Онлайн",
+        "description": "Укажите UUID своих ворот через запятую. При настройке выполняется только чтение.",
+        "data": {
+          "username": "Электронная почта",
+          "password": "Пароль",
+          "devices": "UUID ворот"
+        }
+      },
+      "confirm": {
+        "title": "Проверьте назначение Relay1",
+        "description": "Продолжайте, только если первое реле открывает нужные ворота.\n\n{gates}"
+      }
+    },
+    "error": {
+      "invalid_auth": "Проверьте логин и пароль. Второй фактор не поддерживается.",
+      "cannot_connect": "Проверьте соединение, доступ, UUID, active и Relay1_Name.",
+      "invalid_devices": "Укажите от 1 до 10 разных UUID."
+    }
+  }
+}
