@@ -4,22 +4,39 @@
     "step": {
       "user": {
         "title": "Korvet Online",
-        "description": "Enter your gate UUIDs separated by commas. Setup only reads device status.",
+        "description": "Sign in to list your devices without sending any commands.",
         "data": {
           "username": "Email",
-          "password": "Password",
-          "devices": "Gate UUIDs"
+          "password": "Password"
         }
       },
       "confirm": {
         "title": "Verify Relay1 assignments",
         "description": "Continue only if Relay1 opens the intended gates.\n\n{gates}"
+      },
+      "select": {
+        "title": "Select gates",
+        "description": "Select 1–10 controllers where Relay1 opens a gate. Manual entry replaces the selection.",
+        "data": {
+          "devices": "Controllers with Relay1",
+          "manual": "Enter UUIDs manually"
+        }
+      },
+      "manual": {
+        "title": "Manual setup",
+        "description": "Enter 1–10 controller UUIDs separated by commas.",
+        "data": {
+          "devices": "Gate UUIDs"
+        }
       }
     },
     "error": {
       "invalid_auth": "Check credentials. MFA is unsupported.",
-      "cannot_connect": "Check connectivity, permissions, UUIDs, active and Relay1_Name.",
-      "invalid_devices": "Enter 1 to 10 distinct UUIDs."
+      "cannot_connect": "Could not connect to Korvet.",
+      "invalid_devices": "Select 1–10 distinct controllers or enter their UUIDs.",
+      "device_error": "Check connectivity, permissions, UUIDs, active and Relay1_Name.",
+      "catalog_error": "Catalog unavailable. Enter UUIDs manually.",
+      "empty_catalog": "No named devices with Relay1 available in the catalog."
     }
   }
 }

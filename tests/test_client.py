@@ -117,3 +117,41 @@ class TestClient(unittest.IsolatedAsyncioTestCase):
             release.set()
             await task
         self.assertEqual(self.c.request.call_count, 2)
+
+    async def test_catalog(self):
+        second = str(uuid4())
+        self.c.request = AsyncMock(
+            return_value={
+                "ok": True,
+                "devices": [
+                    {
+                        "id": self.gate.upper(),
+                        "relay1": True,
+                        "name": "123",
+                        "label": "West",
+                    },
+                    {"id": second, "relay1": True, "name": "East"},
+                    {"id": second, "relay1": True, "name": "Duplicate"},
+                    {
+                        "id": str(uuid4()),
+                        "relay1": False,
+                        "relay2": True,
+                        "name": "Other",
+                    },
+                    {"id": str(uuid4()), "relay1": "false", "name": "Other"},
+                    {"id": "bad", "relay1": True, "name": "Other"},
+                    None,
+                ],
+            }
+        )
+        self.assertEqual(await self.c.discover(), {self.gate: "West", second: "East"})
+        self.c.request.assert_awaited_once_with(
+            "POST", "/korvet-api/v2/resident/catalog", {}
+        )
+        self.assertNotIn(second, self.c.gates)
+
+    async def test_unavailable_catalog(self):
+        for result in (None, {"ok": False, "devices": []}, {"ok": True, "devices": {}}):
+            self.c.request = AsyncMock(return_value=result)
+            with self.assertRaises(Error):
+                await self.c.discover()

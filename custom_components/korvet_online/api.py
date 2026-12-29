@@ -69,6 +69,32 @@ class Client:
             raise Auth("Проверьте вход или второй фактор")
         self.token, self.refresh = result["token"], result.get("refreshToken")
 
+    async def discover(self):
+        """Read the resident's catalog without changing the configured gates."""
+        async with self.lock:
+            if not self.token:
+                await self.login()
+            result = await self.request("POST", "/korvet-api/v2/resident/catalog", {})
+        if not isinstance(result, dict) or result.get("ok") is not True:
+            raise Error("Catalog unavailable")
+        devices = result.get("devices")
+        if not isinstance(devices, list):
+            raise Error("Invalid device list")
+        choices = {}
+        for device in devices:
+            if not isinstance(device, dict) or device.get("relay1") is not True:
+                continue
+            try:
+                gate = str(uuid.UUID(str(device.get("id"))))
+            except ValueError:
+                continue
+            for key in ("label", "name"):
+                label = device.get(key)
+                if isinstance(label, str) and label.strip():
+                    choices.setdefault(gate, label.strip())
+                    break
+        return choices
+
     async def status(self, gate):
         if gate not in self.gates:
             raise Error("Неизвестное устройство")
